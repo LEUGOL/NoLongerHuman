@@ -1227,12 +1227,36 @@ function renderNotes(){
    ${note?.scene?`<p><strong>기억하고 싶은 장면</strong><br>${note.scene}</p>`:""}
    ${note?.memo?`<p><strong>오늘의 감상</strong><br>${note.memo}</p>`:""}
   `;
-const deleteButton=document.createElement("button");
-  deleteButton.textContent="기록 삭제";
-  deleteButton.className="secondary";
-  deleteButton.onclick=()=>deleteNote(key);
+const actionBox=document.createElement("div");
+actionBox.className="note-actions";
 
-  item.appendChild(deleteButton);
+const editButton=document.createElement("button");
+editButton.textContent="기록 수정";
+editButton.className="secondary";
+editButton.onclick=()=>{
+ const index=records.findIndex(r=>ratingKey(r)===key);
+
+ if(index<0)return;
+
+ document.getElementById("notePerformance").value=index;
+ loadNoteForPerformance();
+
+ document.querySelector(".notes-editor").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+ document.getElementById("noteScene").focus();
+};
+
+const deleteButton=document.createElement("button");
+deleteButton.textContent="기록 삭제";
+deleteButton.className="secondary";
+deleteButton.onclick=()=>deleteNote(key);
+
+actionBox.appendChild(editButton);
+actionBox.appendChild(deleteButton);
+item.appendChild(actionBox);
   list.appendChild(item);
  });
  }
