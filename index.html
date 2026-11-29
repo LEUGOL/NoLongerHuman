@@ -819,14 +819,17 @@ function saveNote(){
 
  if(noteRating>0){
   ratings[key]=noteRating;
-  saveRatings();
+ }else{
+  delete ratings[key];
  }
+ saveRatings();
 
  const scene=document.getElementById("noteScene").value;
  const memo=document.getElementById("noteMemo").value;
 
+ const existing=notes.findIndex(n=>n.recordKey===key);
+
  if(scene.trim()||memo.trim()){
-  const existing=notes.findIndex(n=>n.recordKey===key);
   const note={recordKey:key,scene,memo};
 
   if(existing>=0){
@@ -834,13 +837,14 @@ function saveNote(){
   }else{
    notes.push(note);
   }
-
-  localStorage.setItem("nlh_notes",JSON.stringify(notes));
+ }else if(existing>=0){
+  notes.splice(existing,1);
  }
+
+ localStorage.setItem("nlh_notes",JSON.stringify(notes));
 
  renderNotes();
 }
-
 function loadNoteForPerformance(){
  const index=document.getElementById("notePerformance").value;
 
