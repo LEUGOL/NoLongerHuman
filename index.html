@@ -666,11 +666,14 @@ const newSchedule=[
 
 newSchedule.forEach(item=>{
  const existing=records.find(r=>r.date===item.date&&r.time===item.time);
- if(existing){
-  ["dazai","ango","shizuko"].forEach(key=>{if(!existing[key])existing[key]=item[key];});
- }else{
+if(existing){
+  ["dazai","ango","shizuko"].forEach(key=>{
+    existing[key]=item[key];
+  });
+}else{
   records.push({...item,watched:false,seat:"",seatSelections:[]});
- }
+}
+ save();
 });
 records.forEach(r=>{if(!Array.isArray(r.seatSelections))r.seatSelections=[];});
 
